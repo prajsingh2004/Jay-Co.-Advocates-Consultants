@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jay & Co. — Advocates & Consultants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E85A0E;
+    --teal: #3ECFA0;
+    --navy: #0A1628;
+    --black: #111111;
+    --white: #FFFFFF;
+    --offwhite: #F5F4F0;
+    --grey: #EBEBEB;
+    --text-sm: 0.78rem;
+    --gutter: clamp(16px, 3vw, 48px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px var(--gutter);
+    mix-blend-mode: normal;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 52px;
+    height: 52px;
+    background: var(--white);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--black);
+    font-weight: 400;
+    letter-spacing: -1px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+
+  .btn-menu {
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 10px 24px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    border-radius: 100px;
+    transition: background 0.2s;
+  }
+  .btn-menu:hover { background: var(--orange); }
+
+  .btn-lang {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.5);
+    background: transparent;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+  }
+  .btn-lang:hover { border-color: var(--white); }
+
+  /* ── MENU OVERLAY ── */
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--navy);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px var(--gutter) 60px;
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(0.77,0,0.175,1);
+  }
+  .menu-overlay.open { transform: translateX(0); }
+
+  .menu-close {
+    position: absolute;
+    top: 24px; right: var(--gutter);
+    background: none;
+    border: 2px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s;
+  }
+  .menu-close:hover { border-color: var(--orange); color: var(--orange); }
+
+  .menu-nav { list-style: none; }
+  .menu-nav li {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 22px 0;
+    overflow: hidden;
+  }
+  .menu-nav li:last-child { border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .menu-nav a {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.2s;
+    display: block;
+  }
+  .menu-nav a:hover { color: var(--teal); }
+
+  .menu-footer {
+    margin-top: auto;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.8rem;
+    padding-top: 40px;
+    display: flex;
+    gap: 32px;
+  }
+  .menu-footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+  .menu-footer a:hover { color: var(--white); }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh;
+    min-height: 600px;
+    position: relative;
+    overflow: hidden;
+    background: var(--navy);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1589391886645-d51941baf7fb?w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.45);
+    transform: scale(1.05);
+    animation: heroZoom 8s ease-out forwards;
+  }
+
+  @keyframes heroZoom {
+    from { transform: scale(1.05); }
+    to { transform: scale(1); }
+  }
+
+  .hero-content {
+    position: absolute;
+    bottom: 12%;
+    left: 0; right: 0;
+    padding: 0 var(--gutter);
+    text-align: center;
+    animation: fadeUp 1.2s ease 0.3s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.6rem, 7vw, 6rem);
+    color: var(--white);
+    line-height: 1.1;
+    font-weight: 400;
+  }
+
+  .hero-content p {
+    color: rgba(255,255,255,0.7);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 300;
+    margin-top: 16px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── SHAPES ── */
+  .hero-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: fadeUp 1.2s ease 0.1s both;
+  }
+  .shape-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--white);
+    opacity: 0.08;
+  }
+  .s1 { width: 320px; height: 320px; right: 8%; top: 15%; }
+  .s2 { width: 140px; height: 140px; left: 12%; bottom: 25%; }
+
+  /* ── TWO-COL GRID ── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* ── INTRO STRIP ── */
+  .intro-strip {
+    background: var(--offwhite);
+    padding: 80px var(--gutter);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .intro-strip h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.15;
+    font-weight: 400;
+  }
+
+  .intro-strip p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #444;
+    font-weight: 300;
+  }
+
+  .tag-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  .tag {
+    background: var(--teal);
+    color: var(--black);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+  }
+
+  /* ── AUDIENCE TILES ── */
+  .audience {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 70vh;
+  }
+
+  .audience-tile {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .audience-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+    filter: brightness(0.55);
+  }
+
+  .audience-tile:hover img { transform: scale(1.04); }
+
+  .audience-label {
+    position: absolute;
+    bottom: 36px;
+    left: 36px;
+    color: var(--white);
+    font-size: 1.4rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .audience-label::before {
+    content: '›';
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    background: var(--black);
+    padding: 100px var(--gutter);
+  }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 64px;
+    align-items: end;
+  }
+
+  .services h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(3rem, 7vw, 7rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--white);
+    letter-spacing: -0.03em;
+  }
+
+  .services-intro {
+    color: rgba(255,255,255,0.5);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .service-item {
+    background: var(--black);
+    padding: 36px 28px;
+    border: none;
+    transition: background 0.3s;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .service-item:hover { background: var(--orange); }
+  .service-item:hover .service-icon { background: rgba(255,255,255,0.2); }
+  .service-item:hover .service-arrow { opacity: 1; }
+
+  .service-icon {
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    transition: background 0.3s;
+  }
+
+  .service-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .service-arrow {
+    color: rgba(255,255,255,0.4);
+    font-size: 1.2rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: block;
+  }
+
+  /* ── DEALS & CASES ── */
+  .deals {
+    background: var(--orange);
+    padding: 80px var(--gutter);
+  }
+
+  .deals h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    margin-bottom: 60px;
+  }
+
+  .deals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(255,255,255,0.2);
+  }
+
+  .deal-card {
+    background: var(--orange);
+    padding: 36px 28px;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+
+  .deal-card:hover { background: #c44d0a; }
+
+  .deal-meta {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 24px;
+  }
+
+  .deal-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  .see-all-circle {
+    background: var(--white);
+    border-radius: 50%;
+    width: 180px; height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    margin: 60px auto 0;
+    cursor: pointer;
+    transition: transform 0.3s;
+    text-decoration: none;
+  }
+
+  .see-all-circle:hover { transform: scale(1.06); }
+
+  .see-all-circle span {
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+
+  .see-all-circle .arrow { font-size: 1.4rem; }
+
+  /* ── INSIGHTS ── */
+  .insights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+  }
+
+  .insights-left {
+    background: var(--black);
+    padding: 80px var(--gutter);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .insights-left h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+
+  .insights-left p {
+    color: rgba(255,255,255,0.5);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 400px;
+  }
+
+  .insights-right {
+    background: #1E3A5F;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .insights-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.6;
+    mix-blend-mode: luminosity;
+  }
+
+  .insights-articles {
+    background: var(--offwhite);
+    padding: 80px var(--gutter);
+  }
+
+  .article-list { display: flex; flex-direction: column; }
+
+  .article-item {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    align-items: center;
+    gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .article-item:hover { opacity: 0.65; }
+
+  .article-meta {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+
+  .article-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  .article-arrow {
+    font-size: 1.5rem;
+    color: rgba(0,0,0,0.25);
+  }
+
+  /* ── VALUES ── */
+  .values {
+    background: var(--offwhite);
+    padding: 100px var(--gutter);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .values-shapes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .val-shape {
+    border-radius: 50%;
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .vs1 { background: var(--orange); }
+  .vs2 { background: var(--teal); border-radius: 0; transform: rotate(45deg); }
+  .vs3 { background: #1A2FBB; border-radius: 0; transform: rotate(45deg); }
+  .vs4 { background: var(--orange); }
+
+  .val-inner { width: 45%; aspect-ratio: 1; border-radius: 50%; }
+  .vi1 { background: var(--teal); }
+  .vi2 { background: var(--orange); transform: rotate(-45deg); width: 45%; aspect-ratio: 1; }
+  .vi3 { background: var(--teal); transform: rotate(-45deg); width: 45%; aspect-ratio: 1; }
+  .vi4 { background: #1A2FBB; border-radius: 0; width: 45%; aspect-ratio: 1; }
+
+  .values-text h3 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+  }
+
+  .values-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+
+  .values-text p {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #555;
+    font-weight: 300;
+  }
+
+  /* ── CAREERS ── */
+  .careers {
+    min-height: 80vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .careers-header {
+    padding: 80px var(--gutter) 0;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .careers-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    margin-bottom: 20px;
+  }
+
+  .careers-header p {
+    font-size: 1.1rem;
+    color: #555;
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .careers-tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 48px;
+    height: 55vh;
+    min-height: 400px;
+  }
+
+  .career-tile {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .career-tile img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.55);
+    transition: transform 0.6s ease;
+  }
+
+  .career-tile:hover img { transform: scale(1.04); }
+
+  .career-label {
+    position: absolute;
+    bottom: 36px; left: 36px;
+    color: var(--white);
+    font-size: 1.35rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .career-label::before { content: '›'; font-size: 1.6rem; }
+
+  /* ── NEWS ── */
+  .news {
+    background: var(--grey);
+    padding: 100px var(--gutter);
+  }
+
+  .news-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: rgba(0,0,0,0.08);
+    margin-bottom: 2px;
+  }
+
+  .news-big-label {
+    background: var(--grey);
+    padding: 40px 28px;
+    grid-column: 1 / 2;
+    grid-row: 1;
+  }
+
+  .news-big-label h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(0,0,0,0.08);
+  }
+
+  .news-card {
+    background: var(--grey);
+    padding: 36px 28px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .news-card:hover { background: #E0E0E0; }
+
+  .news-meta {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.4);
+    margin-bottom: 28px;
+  }
+
+  .news-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .news-see-all {
+    background: var(--grey);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .circle-btn {
+    background: var(--white);
+    border-radius: 50%;
+    width: 160px; height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.3s, background 0.3s;
+  }
+
+  .circle-btn:hover { transform: scale(1.06); background: var(--offwhite); }
+  .circle-btn span { font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--black); }
+
+  /* ── LOCATIONS ── */
+  .locations {
+    background: var(--teal);
+    padding: 80px var(--gutter);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background-image: linear-gradient(var(--teal), var(--teal));
+  }
+
+  .location-col {
+    background: var(--teal);
+    padding: 40px 28px;
+  }
+
+  .location-col h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+
+  .location-col p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(0,0,0,0.7);
+  }
+
+  .location-dot {
+    width: 8px; height: 8px;
+    background: var(--black);
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: var(--white);
+    padding: 80px var(--gutter) 40px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .footer-brand p {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-top: 16px;
+    font-weight: 300;
+    max-width: 280px;
+  }
+
+  .footer-logo-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+  }
+
+  .footer-col h4 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col li {
+    margin-bottom: 10px;
+  }
+
+  .footer-col a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+    font-weight: 300;
+  }
+  .footer-col a:hover { color: var(--teal); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 32px;
+    color: rgba(255,255,255,0.25);
+    font-size: 0.78rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .grid-2, .intro-strip, .audience, .services-header, .insights,
+    .values, .careers-tiles, .news-grid, .deals-grid, .locations,
+    .footer-top {
+      grid-template-columns: 1fr;
+    }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .news-header { grid-template-columns: 1fr 1fr; }
+    .footer-top { gap: 40px; }
+  }
+
+  @media (max-width: 600px) {
+    .services-grid, .news-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-mark">J&C</div>
+  </a>
+  <div class="nav-right">
+    <button class="btn-lang">🌐</button>
+    <button class="btn-menu" onclick="toggleMenu()">Menu</button>
+  </div>
+</nav>
+
+<!-- MENU OVERLAY -->
+<div class="menu-overlay" id="menuOverlay">
+  <button class="menu-close" onclick="toggleMenu()">✕</button>
+  <ul class="menu-nav">
+    <li><a href="#about" onclick="toggleMenu()">About Us</a></li>
+    <li><a href="#services" onclick="toggleMenu()">Practice Areas</a></li>
+    <li><a href="#insights" onclick="toggleMenu()">Insights</a></li>
+    <li><a href="#careers" onclick="toggleMenu()">Careers</a></li>
+    <li><a href="#news" onclick="toggleMenu()">News</a></li>
+    <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+  </ul>
+  <div class="menu-footer">
+    <a href="#">Mumbai</a>
+    <a href="#">Pune</a>
+    <a href="#">Nashik</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-shapes">
+    <div class="shape-circle s1"></div>
+    <div class="shape-circle s2"></div>
+  </div>
+  <div class="hero-content">
+    <h1>Jay & Co.<br>Advocates & Consultants</h1>
+    <p>Mumbai · Pune · Nashik — Trusted Legal Counsel Across India</p>
+  </div>
+</section>
+
+<!-- INTRO STRIP -->
+<section class="intro-strip" id="about">
+  <div>
+    <h2>India's trusted legal partner for business and individuals</h2>
+    <div class="tag-row">
+      <span class="tag">Mumbai</span>
+      <span class="tag">Pune</span>
+      <span class="tag">Nashik</span>
+    </div>
+  </div>
+  <div>
+    <p>We are a mid-sized law firm providing a wide range of legal services to Indian corporations, business houses of all sizes, and individuals. With offices across three cities, we bring sharp legal insight and client-first values to every matter.</p>
+  </div>
+</section>
+
+<!-- AUDIENCE TILES -->
+<section class="audience">
+  <div class="audience-tile">
+    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&q=80" alt="Corporates">
+    <span class="audience-label">Corporates & Business</span>
+  </div>
+  <div class="audience-tile">
+    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=900&q=80" alt="Individuals">
+    <span class="audience-label">Individuals & Families</span>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <h2>PRACTICE<br>AREAS</h2>
+    <p class="services-intro">We advise clients across a full spectrum of legal disciplines. Our teams combine deep expertise with practical, results-oriented counsel.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-item">
+      <div class="service-icon">⚖️</div>
+      <div class="service-name">Corporate Law</div>
+      <span class="service-arrow">›</span>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">🏠</div>
+      <div class="service-name">Property & Real Estate</div>
+      <span class="service-arrow">›</span>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">💼</div>
+      <div class="service-name">Bankruptcy Law</div>
+      <span class="service-arrow">›</span>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">🛡️</div>
+      <div class="service-name">Criminal Defence</div>
+      <span class="service-arrow">›</span>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">👨‍👩‍👧</div>
+      <div class="service-name">Family & Divorce Law</div>
+      <span class="service-arrow">›</span>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">🏦</div>
+      <div class="service-name">Banking & Finance</div>
+      <span class="service-arrow">›</span>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">💻</div>
+      <div class="service-name">Information Technology</div>
+      <span class="service-arrow">›</span>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">📋</div>
+      <div class="service-name">Labour & Industrial</div>
+      <span class="service-arrow">›</span>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">🤝</div>
+      <div class="service-name">Arbitration</div>
+      <span class="service-arrow">›</span>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">📜</div>
+      <div class="service-name">Wills & Estate Planning</div>
+      <span class="service-arrow">›</span>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">🏛️</div>
+      <div class="service-name">Consumer Law</div>
+      <span class="service-arrow">›</span>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">🔍</div>
+      <div class="service-name">Legal Consulting</div>
+      <span class="service-arrow">›</span>
+    </div>
+  </div>
+</section>
+
+<!-- DEALS & CASES -->
+<section class="deals">
+  <h2>DEALS &<br>CASES</h2>
+  <div class="deals-grid">
+    <div class="deal-card">
+      <div class="deal-meta">Corporate · 2026</div>
+      <div class="deal-title">Advised on multi-city commercial property acquisition for leading FMCG group</div>
+    </div>
+    <div class="deal-card">
+      <div class="deal-meta">Arbitration · 2026</div>
+      <div class="deal-title">Successfully represented client in high-value commercial arbitration in Mumbai</div>
+    </div>
+    <div class="deal-card">
+      <div class="deal-meta">Banking · 2025</div>
+      <div class="deal-title">Advised leading NBFC on restructuring of NPA portfolio worth ₹500 Cr</div>
+    </div>
+    <div class="deal-card">
+      <div class="deal-meta">Real Estate · 2025</div>
+      <div class="deal-title">Title due diligence for large residential development in Pune</div>
+    </div>
+    <div class="deal-card">
+      <div class="deal-meta">Criminal · 2025</div>
+      <div class="deal-title">Secured acquittal in complex white-collar fraud matter at Bombay High Court</div>
+    </div>
+    <a href="#contact" class="news-see-all deal-card" style="display:flex;align-items:center;justify-content:center; text-decoration:none; min-height:160px;">
+      <div style="text-align:center;">
+        <div style="font-size:2rem;color:rgba(255,255,255,0.6);">›</div>
+        <span style="font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.7);">See All</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="insights" id="insights">
+  <div class="insights-left">
+    <h2>SMART<br>INSIGHTS</h2>
+    <p>Legal developments that shape business strategy. Read our analysis on Indian law, regulatory changes, and the impact on your decisions.</p>
+  </div>
+  <div class="insights-right">
+    <img src="https://images.unsplash.com/photo-1618477388954-7852f32655ec?w=900&q=80" alt="Insights visual">
+  </div>
+</section>
+
+<section class="insights-articles">
+  <div class="article-list">
+    <div class="article-item">
+      <div class="article-meta">Insight · Feb 2026</div>
+      <div class="article-title">Understanding the 2025 amendments to the Arbitration & Conciliation Act</div>
+      <span class="article-arrow">›</span>
+    </div>
+    <div class="article-item">
+      <div class="article-meta">Insight · Jan 2026</div>
+      <div class="article-title">RERA compliance: New obligations for developers in Maharashtra</div>
+      <span class="article-arrow">›</span>
+    </div>
+    <div class="article-item">
+      <div class="article-meta">Insight · Dec 2025</div>
+      <div class="article-title">Digital Personal Data Protection Act — What businesses need to know now</div>
+      <span class="article-arrow">›</span>
+    </div>
+    <div class="article-item">
+      <div class="article-meta">Insight · Nov 2025</div>
+      <div class="article-title">Supreme Court ruling on insolvency: key implications for creditors</div>
+      <span class="article-arrow">›</span>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+  <div class="values-shapes">
+    <div class="val-shape vs1"><div class="val-inner vi1"></div></div>
+    <div class="val-shape vs2"><div class="vi2"></div></div>
+    <div class="val-shape vs3"><div class="vi3"></div></div>
+    <div class="val-shape vs4"><div class="val-inner vi4" style="border-radius:0;"></div></div>
+  </div>
+  <div class="values-text">
+    <h3>Because values matter</h3>
+    <h2>Where difference drives excellence</h2>
+    <p>We believe the best legal outcomes come from diverse minds working together. Jay & Co. welcomes lawyers of all backgrounds — because more perspectives mean sharper solutions for our clients.</p>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section class="careers" id="careers">
+  <div class="careers-header">
+    <h2>Grow your career with Jay & Co.</h2>
+    <p>Build your professional future alongside a team of sharp legal minds in a collaborative, high-performance environment.</p>
+  </div>
+  <div class="careers-tiles">
+    <div class="career-tile">
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900&q=80" alt="Associates">
+      <span class="career-label">Associates</span>
+    </div>
+    <div class="career-tile">
+      <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=900&q=80" alt="Students">
+      <span class="career-label">Law Students & Interns</span>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="news" id="news">
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px; background:rgba(0,0,0,0.08); margin-bottom:2px;">
+    <div style="background:var(--grey); padding:40px 28px; grid-column: 1; display:flex; align-items:center;">
+      <h2 style="font-family:'Outfit',sans-serif; font-size:clamp(2.5rem,5vw,4.5rem); font-weight:900; letter-spacing:-0.03em; line-height:0.95;">LATEST<br>NEWS</h2>
+    </div>
+    <div style="background:var(--grey); padding:40px 28px;">
+      <div class="news-meta">News · 12.02.2026</div>
+      <div class="article-title" style="font-size:1.1rem;">Recognised among top law firms in Maharashtra Legal Directories 2026</div>
+    </div>
+    <div style="background:var(--grey); padding:40px 28px;">
+      <div class="news-meta">News · 29.01.2026</div>
+      <div class="article-title" style="font-size:1.1rem;">Jay & Co. expands practice team with four senior advocates</div>
+    </div>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="news-meta">News · 28.01.2026</div>
+      <div class="news-title">Firm ranked highly in Indian Business Law Journal peer review</div>
+    </div>
+    <div style="background:var(--grey); display:flex; align-items:center; justify-content:center;">
+      <a href="#contact" class="circle-btn">
+        <span class="arrow" style="font-size:1.4rem;">›</span>
+        <span>See All</span>
+      </a>
+    </div>
+    <div class="news-card">
+      <div class="news-meta">News · 15.01.2026</div>
+      <div class="news-title">Partner speaks at National Law Conference on DPDP Act compliance</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="locations" id="contact">
+  <div class="location-col">
+    <h3>Mumbai</h3>
+    <p><span class="location-dot"></span>Principal Office<br>Fort, Mumbai — 400 001<br>Maharashtra, India</p>
+  </div>
+  <div class="location-col" style="border-left: 1px solid rgba(0,0,0,0.1);">
+    <h3>Pune</h3>
+    <p><span class="location-dot"></span>Branch Office<br>Shivajinagar, Pune — 411 005<br>Maharashtra, India</p>
+  </div>
+  <div class="location-col" style="border-left: 1px solid rgba(0,0,0,0.1);">
+    <h3>Nashik</h3>
+    <p><span class="location-dot"></span>Branch Office<br>Mahatma Nagar, Nashik — 422 007<br>Maharashtra, India</p>
+  </div>
+</section>
+
+<!-- L&S STORIES equivalent -->
+<section style="background:var(--teal); padding:80px var(--gutter); text-align:center;">
+  <h2 style="font-family:'Outfit',sans-serif; font-size:clamp(3rem,7vw,6rem); font-weight:900; letter-spacing:-0.03em; color:var(--navy);">J&C STORIES</h2>
+  <p style="max-width:600px; margin:24px auto 0; font-size:1.05rem; color:rgba(0,0,0,0.65); line-height:1.7; font-weight:300;">Explore the who, what and why of our firm. Our Stories feature the latest on our people, cases, and community initiatives.</p>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-top:48px; background:rgba(0,0,0,0.12);">
+    <div style="background:var(--teal); padding:48px 36px; text-align:left; cursor:pointer; transition:background 0.3s;" onmouseover="this.style.background='#35b88e'" onmouseout="this.style.background='var(--teal)'">
+      <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:rgba(0,0,0,0.5); margin-bottom:32px;">Story — 04.12.2025</div>
+      <div style="font-family:'DM Serif Display',serif; font-size:1.8rem; font-weight:400; color:var(--navy);">Meet the Team — How we work together</div>
+    </div>
+    <div style="background:var(--teal); padding:48px 36px; text-align:left; cursor:pointer; transition:background 0.3s;" onmouseover="this.style.background='#35b88e'" onmouseout="this.style.background='var(--teal)'">
+      <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:rgba(0,0,0,0.5); margin-bottom:32px;">Story — 27.11.2025</div>
+      <div style="font-family:'DM Serif Display',serif; font-size:1.8rem; font-weight:400; color:var(--navy);">Introducing our new partners for 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo-text">Jay & Co.</div>
+      <p>Advocates & Consultants. Trusted legal counsel across Mumbai, Pune, and Nashik since establishment.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Practice Areas</h4>
+      <ul>
+        <li><a href="#">Corporate Law</a></li>
+        <li><a href="#">Property Law</a></li>
+        <li><a href="#">Arbitration</a></li>
+        <li><a href="#">Criminal Defence</a></li>
+        <li><a href="#">Family Law</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Firm</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">People</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Stories</a></li>
+        <li><a href="#">News</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">Mumbai Office</a></li>
+        <li><a href="#">Pune Office</a></li>
+        <li><a href="#">Nashik Office</a></li>
+        <li><a href="#">info@jayandco.in</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jay & Co., Advocates & Consultants. All rights reserved.</span>
+    <div style="display:flex; gap:24px;">
+      <a href="#" style="color:rgba(255,255,255,0.25); text-decoration:none;">Privacy Policy</a>
+      <a href="#" style="color:rgba(255,255,255,0.25); text-decoration:none;">Disclaimer</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const overlay = document.getElementById('menuOverlay');
+    overlay.classList.toggle('open');
+    document.body.style.overflow = overlay.classList.contains('open') ? 'hidden' : '';
+  }
+
+  // Navbar background on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 80) {
+      nav.style.background = 'rgba(255,255,255,0.97)';
+      nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+      nav.querySelector('.btn-lang').style.borderColor = 'rgba(0,0,0,0.2)';
+      nav.querySelector('.btn-lang').style.color = '#000';
+    } else {
+      nav.style.background = 'transparent';
+      nav.style.boxShadow = 'none';
+      nav.querySelector('.btn-lang').style.borderColor = 'rgba(255,255,255,0.5)';
+      nav.querySelector('.btn-lang').style.color = '#fff';
+    }
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-item, .deal-card, .news-card, .article-item, .location-col').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
